@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Мои финансы</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #101827;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 27px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aab8ca;
+  margin-bottom: 22px;
+}
+
+.panel {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.card {
+  background: #26364b;
+  padding: 17px 10px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 0;
+}
+
+.card small {
+  color: #b6c3d4;
+  font-size: 12px;
+}
+
+.card strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.green { color: #34d399; }
+.red { color: #fb7185; }
+.blue { color: #60a5fa; }
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input, select, textarea {
+  background: #334155;
+  color: white;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #aab8ca;
+}
+
+button {
+  background: #10b981;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #475569;
+}
+
+button.danger {
+  background: #be3455;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.operation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #39485c;
+}
+
+.op-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.op-details small {
+  display: block;
+  color: #aab8ca;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.op-amount {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.actions button {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.empty {
+  text-align: center;
+  color: #aab8ca;
+  padding: 22px;
+}
+
+.chart {
+  width: 100%;
+  height: 230px;
+  display: block;
+  margin: 10px 0 25px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #8998ac;
+  font-size: 12px;
+  padding: 20px 5px;
+}
+
+max-width: 550px {
+  body { padding: 10px; }
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+  .panel { padding: 14px; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>💰 Мои финансы</h1>
+<p class="subtitle">
+  Личный финансовый контроль в рублях
+</p>
+
+<!-- ОСНОВНОЙ БАЛАНС -->
+
+<div class="cards">
+  <div class="card">
+    <small>Все пополнения</small>
+    <strong class="green" id="income">0 ₽</strong>
+  </div>
+
+  <div class="card">
+    <small>Все расходы и убытки</small>
+    <strong class="red" id="expense">0 ₽</strong>
+  </div>
+
+  <div class="card">
+    <small>Чистый результат</small>
+    <strong id="balance">0 ₽</strong>
+  </div>
+</div>
+
+<!-- СТАТИСТИКА -->
+
+<section class="panel">
+  <h2>📊 Статистика</h2>
+
+  <label>Выбрать период</label>
+  <select id="period">
+    <option value="all">За всё время</option>
+    <option value="today">Сегодня</option>
+    <option value="week">Последние 7 дней</option>
+    <option value="month">Этот месяц</option>
+    <option value="year">Этот год</option>
+  </select>
+
+  <div class="grid">
+    <div class="card">
+      <small>Количество операций</small>
+      <strong id="count">0</strong>
+    </div>
+
+    <div class="card">
+      <small>Средняя операция</smal
+
+
+l>
+      <strong id="average">0 ₽</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ДОБАВЛЕНИЕ ОПЕРАЦИИ -->
+
+<section class="panel">
+  <h2 id="formTitle">➕ Добавить операцию</h2>
+
+  <form id="form">
+
+    <input type="hidden" id="editId">
+
+    <label>Тип операции</label>
+    <select id="type">
+      <option value="income">Пополнение / доход</option>
+      <option value="expense">Расход / убыток</option>
+    </select>
+
+    <label>Сумма в рублях</label>
+    <input
+      id="amount"
+      type="number"
+      min="0.01"
+      step="0.01"
+      placeholder="Например: 15000"
+      required
+    >
+
+    <label>Категория</label>
+    <select id="category">
+      <optgroup label="Доходы">
+        <option>Зарплата</option>
+        <option>Бизнес</option>
+        <option>Продажа товара</option>
+        <option>Услуги</option>
+        <option>Инвестиции</option>
+        <option>Перевод</option>
+        <option>Подарок</option>
+      </optgroup>
+
+      <optgroup label="Расходы">
+        <option>Закупка товара</option>
+        <option>Аренда</option>
+        <option>Реклама</option>
+        <option>Комиссия</option>
+        <option>Налоги</option>
+        <option>Штраф</option>
+        <option>Транспорт</option>
+        <option>Личные расходы</option>
+      </optgroup>
+
+      <option>Другое</option>
+    </select>
+
+    <label id="sourceLabel">Откуда поступили деньги?</label>
+    <input
+      id="source"
+      type="text"
+      placeholder="Например: клиент Иван, компания..."
+    >
+
+    <label>Дата операции</label>
+    <input id="date" type="date" required>
+
+    <label>Описание / комментарий</label>
+    <textarea
+      id="note"
+      rows="3"
+      placeholder="Например: оплата за заказ №15"
+    ></textarea>
+
+    <button type="submit" id="saveButton">
+      Сохранить операцию
+    </button>
+
+    <button
+      type="button"
+      class="secondary"
+      id="cancel"
+      hidden
+    >
+      Отменить редактирование
+    </button>
+
+  </form>
+</section>
+
+<!-- ИСТОРИЯ -->
+
+<section class="panel">
+  <h2>📚 История операций</h2>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="Поиск по категории, источнику, описанию..."
+  >
+
+  <div id="list"></div>
+</section>
+
+<!-- АНАЛИТИКА -->
+
+<section class="panel">
+  <h2>📈 Финансовая аналитика</h2>
+
+  <h3>Доходы и расходы по месяцам</h3>
+
+  <canvas id="trendChart" class="chart"></canvas>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#34d399"></i>Доходы</span>
+    <span><i class="dot" style="background:#fb7185"></i>Расходы</span>
+  </div>
+
+  <h3>💰 Источники доходов</h3>
+
+  <canvas id="incomeChart" class="chart"></canvas>
+
+  <h3>📉 Категории расходов</h3>
+
+  <canvas id="expenseChart" class="chart"></canvas>
+</section>
+
+<!-- СОХРАНЕНИЕ -->
+
+<section class="panel">
+  <h2>💾 Резервное копирование</h2>
+
+  <p style="color:#aab8ca;font-size:13px">
+    Сохраняй резервную копию, чтобы не потерять свои финансовые записи.
+  </p>
+
+  <button id="export">
+    📥 Скачать отчёт Excel (CSV)
+  </button>
+
+  <button id="backup" class="secondary">
+    💾 Создать резервную копию
+  </button>
+
+  <label>Восстановить резервную копию</label>
+  <input
+    id="restore"
+    type="file"
+    accept=".json,application/json"
+  >
+</section>
+
+<footer>
+  Мои финансы · Учёт в рублях ₽
+  
+
+  Данные хранятся на устройстве
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+// ===================================
+// 1. ХРАНЕНИЕ ДАННЫХ
+// ===================================
+
+const KEY = "my_finance_complete_v3";
+
+const $ = id => document.getElementById(id);
+
+let operations = [];
+
+try {
+  const saved = localStorage.getItem(KEY);
+  const parsed = saved ? JSON.parse(saved) : [];
+
+  if (Array.isArray(parsed)) {
+    operations = parsed.filter(o =>
+      o &&
+      typeof o.id === "string" &&
+      ["income", "expense"].includes(o.type) &&
+      Number.isFinite(o.amount) &&
+      o.amount > 0 &&
+      typeof o.category === "string" &&
+      typeof o.date === "string"
+    );
+  }
+} catch (e) {
+  alert("Не удалось прочитать сохранённые данные.");
+
+
+}
+
+// ===================================
+// 2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+// ===================================
+
+function today() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+}
+
+function money(n) {
+  return Number(n).toLocaleString("ru-RU", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " ₽";
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(operations));
+    render();
+  } catch (e) {
+    alert("Не удалось сохранить данные. Создай резервную копию.");
+  }
+}
+
+$("date").value = today();
+
+// ===================================
+// 3. ФИЛЬТР ПО ДАТАМ
+// ===================================
+
+function getPeriod(items) {
+  const now = today();
+  const period = $("period").value;
+
+  return items.filter(o => {
+    if (period === "all") return true;
+
+    if (period === "today") {
+      return o.date === now;
+    }
+
+    if (period === "month") {
+      return o.date.slice(0, 7) === now.slice(0, 7);
+    }
+
+    if (period === "year") {
+      return o.date.slice(0, 4) === now.slice(0, 4);
+    }
+
+    if (period === "week") {
+      const start = new Date(now + "T12:00:00");
+      start.setDate(start.getDate() - 6);
+
+      const startDate =
+        start.getFullYear() + "-" +
+        String(start.getMonth() + 1).padStart(2, "0") + "-" +
+        String(start.getDate()).padStart(2, "0");
+
+      return o.date >= startDate && o.date <= now;
+    }
+
+    return true;
+  });
+}
+
+// ===================================
+// 4. ОСНОВНАЯ СТАТИСТИКА
+// ===================================
+
+function render() {
+  const filtered = getPeriod(operations);
+
+  const income = filtered
+    .filter(o => o.type === "income")
+    .reduce((s, o) => s + o.amount, 0);
+
+  const expense = filtered
+    .filter(o => o.type === "expense")
+    .reduce((s, o) => s + o.amount, 0);
+
+  const balance = income - expense;
+
+  $("income").textContent = money(income);
+  $("expense").textContent = money(expense);
+  $("balance").textContent = money(balance);
+
+  $("balance").className =
+    balance >= 0 ? "green" : "red";
+
+  $("count").textContent = filtered.length;
+
+  const average = filtered.length
+    ? filtered.reduce((s, o) => s + o.amount, 0) /
+      filtered.length
+    : 0;
+
+  $("average").textContent = money(average);
+
+  renderHistory(filtered);
+  renderAnalytics(filtered);
+}
+
+// ===================================
+// 5. ИСТОРИЯ ОПЕРАЦИЙ
+// ===================================
+
+function renderHistory(filtered) {
+  const query = $("search").value
+    .toLowerCase()
+    .trim();
+
+  const shown = [...filtered]
+    .filter(o => {
+      const values = [
+        o.category,
+        o.source,
+        o.note,
+        o.date
+      ];
+
+      return values.some(v =>
+        String(v || "").toLowerCase().includes(query)
+      );
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const list = $("list");
+  list.replaceChildren();
+
+  if (!shown.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Операций пока нет.";
+    list.append(empty);
+    return;
+  }
+
+  shown.forEach(o => {
+    const row = document.createElement("div");
+    row.className = "operation";
+
+    const info = document.createElement("div");
+    info.className = "op-details";
+
+    const title = document.createElement("strong");
+    title.textContent = o.category;
+
+    const details = document.createElement("small");
+
+    const parts = [
+      o.type === "income"
+        ? "Пополнение"
+        : "Расход / убыток",
+      o.date
+    ];
+
+    if (o.source) parts.push(o.source);
+    if (o.note) parts.push(o.note);
+
+    details.textContent = parts.join(" · ");
+
+    info.append(title, details);
+
+    const right = document.createElement("div");
+    right.className = "op-amount";
+
+    const value = document.createElement("strong");
+
+    value.textContent =
+      (o.type === "income" ? "+" : "−") +
+      money(o.amount);
+
+    value.className =
+      o.type ==
+
+
+= "income" ? "green" : "red";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Изменить";
+    edit.onclick = () => editOperation(o.id);
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Удалить";
+
+    del.onclick = () => {
+      if (confirm("Удалить эту операцию?")) {
+        operations = operations.filter(x => x.id !== o.id);
+        saveData();
+      }
+    };
+
+    actions.append(edit, del);
+    right.append(value, actions);
+    row.append(info, right);
+    list.append(row);
+  });
+}
+
+// ===================================
+// 6. ДОБАВЛЕНИЕ И РЕДАКТИРОВАНИЕ
+// ===================================
+
+function resetForm() {
+  $("form").reset();
+
+  $("editId").value = "";
+  $("date").value = today();
+
+  $("formTitle").textContent = "➕ Добавить операцию";
+  $("saveButton").textContent = "Сохранить операцию";
+  $("cancel").hidden = true;
+}
+
+function editOperation(id) {
+  const o = operations.find(x => x.id === id);
+  if (!o) return;
+
+  $("editId").value = o.id;
+  $("type").value = o.type;
+  $("amount").value = o.amount;
+  $("category").value = o.category;
+  $("source").value = o.source || "";
+  $("date").value = o.date;
+  $("note").value = o.note || "";
+
+  $("formTitle").textContent = "✏️ Изменить операцию";
+  $("saveButton").textContent = "Сохранить изменения";
+  $("cancel").hidden = false;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const amount = Number($("amount").value);
+  const category = $("category").value.trim();
+  const date = $("date").value;
+
+  if (
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    !category ||
+    !date
+  ) {
+    alert("Проверь сумму и данные операции.");
+    return;
+  }
+
+  const id = $("editId").value;
+
+  const record = {
+    id: id || (
+      crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now()) + Math.random()
+    ),
+    type: $("type").value,
+    amount,
+    category,
+    source: $("source").value.trim(),
+    date,
+    note: $("note").value.trim()
+  };
+
+  if (id) {
+    operations = operations.map(o =>
+      o.id === id ? record : o
+    );
+  } else {
+    operations.push(record);
+  }
+
+  resetForm();
+  saveData();
+});
+
+$("cancel").onclick = resetForm;
+
+// ===================================
+// 7. ГРАФИКИ
+// ===================================
+
+function drawBars(canvasId, data, color) {
+  const canvas = $(canvasId);
+  if (!canvas) return;
+
+  const width = canvas.clientWidth || 320;
+  const height = 230;
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const items = data.slice(0, 6);
+
+  if (!items.length) {
+    ctx.fillStyle = "#aab8ca";
+    ctx.font = "14px Arial";
+    ctx.fillText("Нет данных", 12, 30);
+    return;
+  }
+
+  const max = Math.max(
+    1,
+    ...items.map(x => x.value)
+  );
+
+  const left = Math.min(125, width * 0.4);
+  const right = 12;
+  const barWidth = width - left - right;
+
+  items.forEach((item, i) => {
+    const y = 18 + i * 34;
+
+    ctx.fillStyle = "#dbeafe";
+    ctx.font = "12px Arial";
+
+    let label = item.name;
+
+    while (
+      label.length > 3 &&
+      ctx.measureText(label).width > left - 12
+    ) {
+      label = label.slice(0, -1);
+    }
+
+    ctx.fillText(label, 5, y + 12);
+
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(left, y, barWidth, 13);
+
+    ctx.fillStyle = color;
+    ctx.fillRect(
+      left,
+      y,
+      barWidth * item.value / max,
+      13
+    );
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "10px Arial";
+
+    const amount = Math.round(item.value)
+      .toLocaleString("ru-RU") + " ₽";
+
+    ctx.fillText(amount, left, y + 27);
+  });
+}
+
+function drawTrend(data) {
+Date.now
+Date.now
+date.now
+
+
+const canvas = $("trendChart");
+  if (!canvas) return;
+
+  const width = canvas.clientWidth || 320;
+  const height = 230;
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const grouped = {};
+
+  data.forEach(o => {
+    const key = o.date.slice(0, 7);
+
+    if (!grouped[key]) {
+      grouped[key] = {
+        income: 0,
+        expense: 0
+      };
+    }
+
+    grouped[key][o.type] += o.amount;
+  });
+
+  const labels = Object.keys(grouped)
+    .sort()
+    .slice(-6);
+
+  if (!labels.length) {
+    ctx.fillStyle = "#aab8ca";
+    ctx.font = "14px Arial";
+    ctx.fillText("Пока нет данных", 12, 30);
+    return;
+  }
+
+  const max = Math.max(
+    1,
+    ...labels.flatMap(k => [
+      grouped[k].income,
+      grouped[k].expense
+    ])
+  );
+
+  const left = 25;
+  const chartWidth = width - 40;
+  const groupWidth = chartWidth / labels.length;
+  const barWidth = Math.min(19, groupWidth / 3);
+
+  labels.forEach((key, i) => {
+    const center = left + groupWidth * (i + 0.5);
+
+    const incomeHeight =
+      grouped[key].income / max * 145;
+
+    const expenseHeight =
+      grouped[key].expense / max * 145;
+
+    ctx.fillStyle = "#34d399";
+
+    ctx.fillRect(
+      center - barWidth - 2,
+      175 - incomeHeight,
+      barWidth,
+      incomeHeight
+    );
+
+    ctx.fillStyle = "#fb7185";
+
+    ctx.fillRect(
+      center + 2,
+      175 - expenseHeight,
+      barWidth,
+      expenseHeight
+    );
+
+    ctx.fillStyle = "#dbeafe";
+    ctx.font = "10px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+      key.slice(5) + "." + key.slice(2, 4),
+      center,
+      195
+    );
+  });
+
+  ctx.textAlign = "left";
+}
+
+function renderAnalytics(filtered) {
+  const incomeSources = {};
+  const expenseSources = {};
+
+  filtered.forEach(o => {
+    if (o.type === "income") {
+      const source = o.source || o.category;
+
+      incomeSources[source] =
+        (incomeSources[source] || 0) + o.amount;
+    } else {
+      expenseSources[o.category] =
+        (expenseSources[o.category] || 0) + o.amount;
+    }
+  });
+
+  const toData = obj =>
+    Object.entries(obj)
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+
+  drawTrend(filtered);
+
+  drawBars(
+    "incomeChart",
+    toData(incomeSources),
+    "#34d399"
+  );
+
+  drawBars(
+    "expenseChart",
+    toData(expenseSources),
+    "#fb7185"
+  );
+}
+
+// ===================================
+// 8. ЭКСПОРТ ФАЙЛОВ
+// ===================================
+
+function download(name, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Отчёт CSV для Excel
+
+$("export").onclick = () => {
+  const rows = [
+    [
+      "Дата",
+      "Тип",
+      "Сумма (руб.)",
+      "Категория",
+      "Источник или получатель",
+      "Описание"
+    ],
+
+    ...operations.map(o => [
+      o.date,
+      o.type === "income" ? "Пополнение" : "Расход",
+      o.amount,
+      o.category,
+      o.source || "",
+      o.note || ""
+    ])
+  ];
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(";")
+  ).join("\r\n");
+
+  download(
+    "finansovy_otchet.csv",
+    csv,
+    "text/csv;charset=utf-8"
+  );
+};
+
+// Резервная копия
+
+$("backup").onclick = () => {
+  download(
+    "finance_backup.json",
+    JSON.stringify(operations, null, 2),
+    "application/json;charset=utf-8"
+  );
+};
+
+// Восстановление копии
+
+$("restore").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+
+    if (
+      !Array.isArray(data) ||
+      !data.every(o =>
+        o &&
+        typeof o.id === "string" &&
+        ["income",
+
+
+"expense"].includes(o.type) &&
+        Number.isFinite(o.amount) &&
+        o.amount > 0 &&
+        typeof o.category === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(o.date) &&
+        typeof (o.source || "") === "string" &&
+        typeof (o.note || "") === "string"
+      )
+    ) {
+      throw new Error("Неверный формат");
+    }
+
+    if (confirm(
+      "Заменить текущие операции данными из резервной копии?"
+    )) {
+      operations = data.map(o => ({
+        ...o,
+        source: o.source || "",
+        note: o.note || ""
+      }));
+
+      saveData();
+      resetForm();
+
+      alert("Резервная копия восстановлена!");
+    }
+  } catch (err) {
+    alert("Файл повреждён или имеет неверный формат.");
+  }
+
+  e.target.value = "";
+};
+
+// ===================================
+// 9. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+// ===================================
+
+$("period").addEventListener("change", render);
+$("search").addEventListener("input", render);
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(() => {
+    renderAnalytics(getPeriod(operations));
+  }, 150);
+});
+
+// ПЕРВЫЙ ЗАПУСК
+
+render();
+
+</script>
+</body>
+</html>
