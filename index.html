@@ -631,12 +631,7 @@ function renderHistory(filtered) {
       (o.type === "income" ? "+" : "−") +
       money(o.amount);
 
-    value.className =
-      o.type ==
-
-
-= "income" ? "green" : "red";
-
+   value.className = o.type === "income" ? "green" : "red";
     const actions = document.createElement("div");
     actions.className = "actions";
 
