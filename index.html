@@ -700,52 +700,67 @@ function editOperation(id) {
   });
 }
 
-$("form").addEventListener("submit", e => {
+$("form").addEventListener("submit", function(e) {
   e.preventDefault();
 
-  const amount = Number($("amount").value);
-  const category = $("category").value.trim();
-  const date = $("date").value;
+  try {
+    const amount = Number($("amount").value);
+    const category = $("category").value.trim();
+    const date = $("date").value;
+    const type = $("type").value;
 
-  if (
-    !Number.isFinite(amount) ||
-    amount <= 0 ||
-    !category ||
-    !date
-  ) {
-    alert("Проверь сумму и данные операции.");
-    return;
-  }
+    if (!amount || amount <= 0 || !Number.isFinite(amount)) {
+      alert("Введи правильную сумму!");
+      return;
+    }
 
-  const id = $("editId").value;
+    if (!date || !category) {
+      alert("Заполни все обязательные поля!");
+      return;
+    }
 
-  const record = {
-    id: id || (
-      crypto.randomUUID
-        ? crypto.randomUUID()
-        : String(Date.now()) + Math.random()
-    ),
-    type: $("type").value,
-    amount,
-    category,
-    source: $("source").value.trim(),
-    date,
-    note: $("note").value.trim()
-  };
+    const id = $("editId").value;
 
-  if (id) {
-    operations = operations.map(o =>
-      o.id === id ? record : o
+    const record = {
+      id: id || (
+        window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : String(Date.now()) + Math.random()
+      ),
+      type: type,
+      amount: amount,
+      category: category,
+      source: $("source").value.trim(),
+      date: date,
+      note: $("note").value.trim()
+    };
+
+    let updated;
+
+    if (id) {
+      updated = operations.map(o =>
+        o.id === id ? record : o
+      );
+    } else {
+      updated = [...operations, record];
+    }
+
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(updated)
     );
-  } else {
-    operations.push(record);
+
+    operations = updated;
+
+    resetForm();
+    render();
+
+    alert("Операция успешно сохранена!");
+
+  } catch (error) {
+    alert("Ошибка сохранения: " + error.message);
   }
-
-  resetForm();
-  saveData();
 });
-
-$("cancel").onclick = resetForm;
 
 // ===================================
 // 7. ГРАФИКИ
